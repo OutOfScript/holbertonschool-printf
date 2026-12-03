@@ -1,6 +1,42 @@
 #include "main.h"
 
 /**
+ * print_char - prints a single character from va_list
+ * @args: variadic argument list containing an int promoted to char
+ *
+ * Return: number of characters printed (1)
+ */
+int print_char(va_list args)
+{
+	char c = (char)va_arg(args, int);
+
+	return (write(1, &c, 1));
+}
+
+/**
+ * print_string - prints a string from va_list, or "(null)" if NULL
+ * @args: variadic argument list containing a char pointer
+ *
+ * Return: number of characters printed
+ */
+int print_string(va_list args)
+{
+	char *s = va_arg(args, char *);
+	int count = 0;
+
+	if (s == NULL)
+		s = "(null)";
+
+	while (*s)
+	{
+		count += write(1, s, 1);
+		s++;
+	}
+
+	return (count);
+}
+
+/**
  * _printf - produces output according to a format
  * @format: character string containing zero or more directives
  *
@@ -10,7 +46,6 @@ int _printf(const char *format, ...)
 {
 	va_list args;
 	int i = 0, count = 0;
-	char c;
 
 	if (format == NULL)
 		return (-1);
@@ -27,21 +62,13 @@ int _printf(const char *format, ...)
 			}
 			i++;
 			if (format[i] == 'c')
-			{
-				c = va_arg(args, int);
-				count += write(1, &c, 1);
-			}
+				count += print_char(args);
 			else if (format[i] == 's')
-			{
-				char *s = va_arg(args, char *);
-
-				if (s == NULL)
-					s = "(null)";
-				while (*s)
-					count += write(1, s++, 1);
-			}
+				count += print_string(args);
 			else if (format[i] == '%')
 				count += write(1, "%", 1);
+			else if (format[i] == 'd' || format[i] == 'i')
+				count += print_int(args);
 			else
 			{
 				count += write(1, "%", 1);
