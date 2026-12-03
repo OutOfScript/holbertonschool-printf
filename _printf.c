@@ -50,13 +50,29 @@ int _printf(const char *format, ...)
 			write(1, "%", 1);
 			count++;
 			i++;
-		}
-		else
-		{
-			write(1, &format[i], 1);
-			count++;
-		}
+	
+         	}
+
+                else if (format[i + 1] == '\0')
+{
+    break;
+}
+else
+{
+    write(1, &format[i], 1);
+    count++;
+
+    if (format[i + 1] != '\0')
+    {
+        write(1, &format[i + 1], 1);
+        count++;
+        i++;
+    }
+}
+
 	}
+
+
 
 	va_end(args);
 	return (count);
