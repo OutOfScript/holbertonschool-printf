@@ -6,7 +6,7 @@ Published on Medium: https://medium.com/@123lam098/can-ai-review-low-level-c-tes
 
 `_printf` is a small reimplementation of the C library's `printf`, written by a team of two for Holberton School. This analysis is individual. It supports `%c`, `%s`, `%%`, `%d` and `%i`, and it writes directly with the `write` system call.
 
-I gave the whole codebase to an AI tool (Claude) and asked for a review. I then checked its claims against the code, the C standard and test runs. I did not modify the code. I wanted to know how far the review can be trusted, not how to improve `_printf`.
+I gave the whole codebase to an AI tool and asked for a review. I then checked its claims against the code, the C standard and test runs. I did not modify the code. I wanted to know how far the review can be trusted, not how to improve `_printf`.
 
 The implementation has three parts:
 

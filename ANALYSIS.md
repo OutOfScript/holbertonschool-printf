@@ -23,7 +23,7 @@ The compiler cannot fully check a variadic call, so a NULL pointer, an unfinishe
 
 ## 3. Prompt
 
-AI tool: Claude. Exact prompt:
+Exact prompt given to the AI tool:
 
 ```
 You are acting as a code reviewer for a C project: a custom implementation of
